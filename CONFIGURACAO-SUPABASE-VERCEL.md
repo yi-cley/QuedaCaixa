@@ -190,6 +190,32 @@ Confira também o limite global em **Storage → Settings → Global file size l
 3. *(Opcional)* Para testar o critério "os arquivos de um usuário não aparecem para outro", crie um **segundo usuário** do mesmo jeito.
 4. Depois de publicar na Vercel (Parte 7), volte em **Authentication → URL Configuration** e coloque o endereço da Vercel em **Site URL**. O login por senha funciona sem isso, mas essa URL é usada em e-mails (como recuperação de senha).
 
+### 4.1 "Esqueci minha senha"
+
+O site já tem as telas `/esqueci-senha` (pede o link) e `/redefinir-senha` (cria a senha nova). No Supabase, falta só liberar o endereço para onde o link do e-mail leva:
+
+1. **Authentication → URL Configuration → Redirect URLs → Add URL** e adicione:
+   - `http://localhost:5173/redefinir-senha` (para testar localmente)
+   - `https://SEU-SITE.vercel.app/redefinir-senha` (o endereço da Parte 7)
+   - *(Opcional)* `https://*-SEU-USUARIO.vercel.app/redefinir-senha`, para os deploys de *Preview*
+
+   Sem isso, o Supabase ignora o endereço pedido e manda para a **Site URL**. O app ainda percebe o evento de recuperação e leva para a tela certa, mas é melhor deixar configurado.
+2. **Authentication → Emails → Templates → Reset Password**: o modelo padrão já funciona (usa `{{ .ConfirmationURL }}`). Se quiser, traduza o texto. Exemplo:
+
+   ```html
+   <h2>Criar senha nova no QuedaCaixa</h2>
+   <p>Clique no link abaixo para criar uma senha nova:</p>
+   <p><a href="{{ .ConfirmationURL }}">Criar senha nova</a></p>
+   <p>Se você não pediu isto, ignore este e-mail.</p>
+   ```
+3. **Limites do e-mail padrão do Supabase** (sem SMTP próprio):
+   - Só envia para e-mails de **membros da equipe** do projeto (**Organization → Team**). Se o e-mail do usuário não for de um membro, o pedido "dá certo" na tela, mas o e-mail nunca chega.
+   - Envia poucos e-mails por hora. Se aparecer "Muitos pedidos seguidos", espere.
+   - Para tirar esses limites, configure um SMTP próprio em **Project Settings → Authentication → SMTP Settings** (por exemplo Resend, Brevo ou o SMTP do Gmail com senha de app).
+4. *(Opcional)* **Authentication → Providers → Email → Minimum password length**: o padrão é 6, o mesmo mínimo que a tela usa (`SENHA_MINIMA` em `apps/web/src/pages/redefinir-senha.tsx`). Se mudar um, mude o outro.
+
+> 💡 O link de recuperação vale uma vez só e vence em 1 hora (ajustável em **Authentication → Providers → Email → Email OTP Expiration**).
+
 ---
 
 ## 5. Limpeza automática dos vencidos (RF12)
@@ -386,6 +412,9 @@ Abra <http://localhost:5173> e entre com o usuário da Parte 4.
 | 10 | Entrar com o 2º usuário | Não vê nenhum arquivo do 1º |
 | 11 | Usar no celular | Lista na gaveta (botão com o número de arquivos), tudo clicável |
 | 12 | `npm run dev` | Sobe sem erros |
+| 13 | No Login, clicar em **Esqueci minha senha** e enviar o e-mail do dono | Tela "Confira seu e-mail"; o e-mail chega em até ~1 minuto |
+| 14 | Abrir o link do e-mail, digitar a senha nova duas vezes e salvar | Aviso "Senha nova salva!" e entra direto nos arquivos |
+| 15 | Sair e entrar com a senha nova; depois abrir o mesmo link de novo | O login funciona; o link antigo mostra "Link inválido ou vencido" |
 
 ---
 

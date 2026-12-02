@@ -11,9 +11,10 @@
  * - Depois de entrar, volta para a página que a pessoa tentou abrir
  *   (guardada pela RotaProtegida em `state.de`) ou para "/".
  * - Quem já está logado e abre /login é mandado direto para os arquivos.
+ * - Link "Esqueci minha senha" leva para /esqueci-senha.
  */
 import * as React from "react"
-import { Navigate, useLocation, useNavigate } from "react-router-dom"
+import { Link, Navigate, useLocation, useNavigate } from "react-router-dom"
 import { Loader2Icon, PaperclipIcon } from "lucide-react"
 import { toast } from "sonner"
 
@@ -95,7 +96,15 @@ export function PaginaLogin() {
               />
             </div>
             <div className="grid gap-2">
-              <Label htmlFor="senha">Senha</Label>
+              <div className="flex items-center justify-between gap-2">
+                <Label htmlFor="senha">Senha</Label>
+                <Link
+                  to="/esqueci-senha"
+                  className="text-xs text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
+                >
+                  Esqueci minha senha
+                </Link>
+              </div>
               <Input
                 id="senha"
                 type="password"

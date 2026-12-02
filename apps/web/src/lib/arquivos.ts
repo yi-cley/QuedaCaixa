@@ -246,6 +246,14 @@ export function traduzirErro(mensagem: string): string {
   const m = mensagem.toLowerCase()
   if (m.includes("invalid login credentials")) return "E-mail ou senha incorretos."
   if (m.includes("email not confirmed")) return "E-mail ainda não confirmado."
+  if (m.includes("for security purposes") || m.includes("rate limit"))
+    return "Muitos pedidos seguidos. Espere um pouco e tente de novo."
+  if (m.includes("should be different from the old password"))
+    return "A senha nova precisa ser diferente da atual."
+  if (m.includes("password should be at least"))
+    return "A senha precisa ter pelo menos 6 caracteres."
+  if (m.includes("auth session missing"))
+    return "Link inválido ou vencido. Peça um novo em \"Esqueci minha senha\"."
   if (m.includes("row-level security") || m.includes("unauthorized"))
     return "Sem permissão para esta ação. Entre novamente."
   if (m.includes("payload too large") || m.includes("exceeded the maximum"))
