@@ -1,19 +1,36 @@
-import { Button } from "@workspace/ui/components/button"
+/**
+ * Mapa de rotas do app (react-router-dom).
+ *
+ * Tópicos:
+ * - Cada <Route> liga um endereço a uma tela:
+ *     /login          → Login (pública)
+ *     /               → Arquivos (protegida)
+ *     /configuracoes  → Configurações (protegida)
+ *     qualquer outro  → 404
+ * - As rotas protegidas ficam "dentro" de <RotaProtegida />: ela decide se
+ *   mostra a tela ou manda para o Login (RF02). Assim a regra é escrita uma
+ *   vez só, e não repetida em cada página.
+ * - Por que react-router-dom: o site tem várias telas, mas é uma SPA
+ *   (Single Page Application). O roteador troca a tela sem recarregar a
+ *   página, deixando a navegação instantânea.
+ */
+import { Route, Routes } from "react-router-dom"
+
+import { RotaProtegida } from "@/components/rota-protegida"
+import { PaginaArquivos } from "@/pages/arquivos"
+import { PaginaConfiguracoes } from "@/pages/configuracoes"
+import { PaginaLogin } from "@/pages/login"
+import { PaginaNaoEncontrada } from "@/pages/nao-encontrada"
 
 export function App() {
   return (
-    <div className="flex min-h-svh p-6">
-      <div className="flex max-w-md min-w-0 flex-col gap-4 text-sm leading-loose">
-        <div>
-          <h1 className="font-medium">Project ready!</h1>
-          <p>You may now add components and start building.</p>
-          <p>We&apos;ve already added the button component for you.</p>
-          <Button className="mt-2">Button</Button>
-        </div>
-        <div className="text-muted-foreground font-mono text-xs">
-          (Press <kbd>d</kbd> to toggle dark mode)
-        </div>
-      </div>
-    </div>
+    <Routes>
+      <Route path="/login" element={<PaginaLogin />} />
+      <Route element={<RotaProtegida />}>
+        <Route path="/" element={<PaginaArquivos />} />
+        <Route path="/configuracoes" element={<PaginaConfiguracoes />} />
+      </Route>
+      <Route path="*" element={<PaginaNaoEncontrada />} />
+    </Routes>
   )
 }

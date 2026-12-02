@@ -1,7 +1,20 @@
+/*
+ * Tema visual do QuedaCaixa (Tailwind CSS v4 + variáveis do shadcn/ui).
+ *
+ * Tópicos:
+ * - Os componentes do shadcn não têm cor fixa: eles usam variáveis como
+ *   --primary e --card. Trocando as variáveis aqui, TODO o app muda de cara
+ *   sem editar componente nenhum.
+ * - Identidade do mockup: "mesa de papelaria" — papel creme pautado, tinta
+ *   azul-marinho como cor de destaque (RNF01), post-it amarelo e fonte de
+ *   máquina de escrever nos títulos.
+ * - `.dark` redefine as mesmas variáveis para o tema escuro (RF17).
+ * - `@theme inline` transforma variáveis em classes do Tailwind:
+ *   --color-postit vira `bg-postit`, `text-postit` etc.
+ */
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
-@import "@fontsource-variable/geist";
 
 @custom-variant dark (&:is(.dark *));
 @source "../../../apps/**/*.{ts,tsx}";
@@ -9,7 +22,19 @@
 @source "../**/*.{ts,tsx}";
 
 @theme inline {
-    --font-heading: var(--font-sans);
+    /* Fontes: texto corrido em IBM Plex Sans, títulos e relógios em Special Elite. */
+    --font-sans: 'IBM Plex Sans', system-ui, sans-serif;
+    --font-heading: 'Special Elite', ui-monospace, monospace;
+
+    /* Cores extras do mockup (além das do shadcn). */
+    --color-mesa: var(--mesa);
+    --color-mesa-borda: var(--mesa-borda);
+    --color-postit: var(--postit);
+    --color-postit-foreground: var(--postit-foreground);
+    --color-postit-sombra: var(--postit-sombra);
+    --color-alerta: var(--alerta);
+    --color-clipe: var(--clipe);
+
     --color-sidebar-ring: var(--sidebar-ring);
     --color-sidebar-border: var(--sidebar-border);
     --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -48,83 +73,119 @@
     --radius-2xl: calc(var(--radius) * 1.8);
     --radius-3xl: calc(var(--radius) * 2.2);
     --radius-4xl: calc(var(--radius) * 2.6);
-    --font-sans: 'Geist Variable', sans-serif;
 }
 
+/* ---------- Tema claro: papel creme e tinta azul ---------- */
 :root {
-    --background: oklch(1 0 0);
-    --foreground: oklch(0.145 0 0);
-    --card: oklch(1 0 0);
-    --card-foreground: oklch(0.145 0 0);
-    --popover: oklch(1 0 0);
-    --popover-foreground: oklch(0.145 0 0);
-    --primary: oklch(0.205 0 0);
-    --primary-foreground: oklch(0.985 0 0);
-    --secondary: oklch(0.97 0 0);
-    --secondary-foreground: oklch(0.205 0 0);
-    --muted: oklch(0.97 0 0);
-    --muted-foreground: oklch(0.556 0 0);
-    --accent: oklch(0.97 0 0);
-    --accent-foreground: oklch(0.205 0 0);
-    --destructive: oklch(0.577 0.245 27.325);
-    --border: oklch(0.922 0 0);
-    --input: oklch(0.922 0 0);
-    --ring: oklch(0.708 0 0);
-    --chart-1: oklch(0.87 0 0);
-    --chart-2: oklch(0.556 0 0);
-    --chart-3: oklch(0.439 0 0);
-    --chart-4: oklch(0.371 0 0);
-    --chart-5: oklch(0.269 0 0);
+    --background: #f1ead9;          /* papel do fundo */
+    --foreground: #2b2a33;          /* tinta do texto */
+    --card: #fffdf8;                /* folhas/cartões */
+    --card-foreground: #2b2a33;
+    --popover: #fffdf8;
+    --popover-foreground: #2b2a33;
+    --primary: #2f4a7a;             /* azul-marinho: a cor de destaque */
+    --primary-foreground: #ffffff;
+    --secondary: #f6f0e1;
+    --secondary-foreground: #2b2a33;
+    --muted: #ebe3d0;
+    --muted-foreground: #5f5848;
+    --accent: #e6ecf6;
+    --accent-foreground: #2f4a7a;
+    --destructive: #b3412a;
+    --border: #d9cfba;
+    --input: #d9cfba;
+    --ring: #2f4a7a;
+    --mesa: #e8dfc8;                /* "tampo da mesa" atrás das folhas */
+    --mesa-borda: #d3c8ae;
+    --postit: #f6dc7a;
+    --postit-foreground: #2b2a33;
+    --postit-sombra: #d9bd55;
+    --alerta: #c0562f;              /* tempo quase acabando */
+    --clipe: #8a96a3;               /* clipe de papel */
+    --pauta: rgba(47, 74, 122, 0.07); /* linhas do caderno */
+    --chart-1: #2f4a7a;
+    --chart-2: #5f7fb3;
+    --chart-3: #f6dc7a;
+    --chart-4: #c0562f;
+    --chart-5: #8a96a3;
     --radius: 0.625rem;
-    --sidebar: oklch(0.985 0 0);
-    --sidebar-foreground: oklch(0.145 0 0);
-    --sidebar-primary: oklch(0.205 0 0);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.97 0 0);
-    --sidebar-accent-foreground: oklch(0.205 0 0);
-    --sidebar-border: oklch(0.922 0 0);
-    --sidebar-ring: oklch(0.708 0 0);
+    --sidebar: #fffdf8;
+    --sidebar-foreground: #2b2a33;
+    --sidebar-primary: #2f4a7a;
+    --sidebar-primary-foreground: #ffffff;
+    --sidebar-accent: #f6f0e1;
+    --sidebar-accent-foreground: #2b2a33;
+    --sidebar-border: #d9cfba;
+    --sidebar-ring: #2f4a7a;
 }
 
+/* ---------- Tema escuro: escrivaninha à noite ---------- */
 .dark {
-    --background: oklch(0.145 0 0);
-    --foreground: oklch(0.985 0 0);
-    --card: oklch(0.205 0 0);
-    --card-foreground: oklch(0.985 0 0);
-    --popover: oklch(0.205 0 0);
-    --popover-foreground: oklch(0.985 0 0);
-    --primary: oklch(0.922 0 0);
-    --primary-foreground: oklch(0.205 0 0);
-    --secondary: oklch(0.269 0 0);
-    --secondary-foreground: oklch(0.985 0 0);
-    --muted: oklch(0.269 0 0);
-    --muted-foreground: oklch(0.708 0 0);
-    --accent: oklch(0.269 0 0);
-    --accent-foreground: oklch(0.985 0 0);
-    --destructive: oklch(0.704 0.191 22.216);
-    --border: oklch(1 0 0 / 10%);
-    --input: oklch(1 0 0 / 15%);
-    --ring: oklch(0.556 0 0);
-    --chart-1: oklch(0.87 0 0);
-    --chart-2: oklch(0.556 0 0);
-    --chart-3: oklch(0.439 0 0);
-    --chart-4: oklch(0.371 0 0);
-    --chart-5: oklch(0.269 0 0);
-    --sidebar: oklch(0.205 0 0);
-    --sidebar-foreground: oklch(0.985 0 0);
-    --sidebar-primary: oklch(0.488 0.243 264.376);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.269 0 0);
-    --sidebar-accent-foreground: oklch(0.985 0 0);
-    --sidebar-border: oklch(1 0 0 / 10%);
-    --sidebar-ring: oklch(0.556 0 0);
+    --background: #1b1c22;
+    --foreground: #ece6d6;
+    --card: #25262e;
+    --card-foreground: #ece6d6;
+    --popover: #25262e;
+    --popover-foreground: #ece6d6;
+    --primary: #8fa9d9;
+    --primary-foreground: #14161c;
+    --secondary: #2d2e37;
+    --secondary-foreground: #ece6d6;
+    --muted: #34353f;
+    --muted-foreground: #aaa290;
+    --accent: #2c3550;
+    --accent-foreground: #c9d6ef;
+    --destructive: #e07a5f;
+    --border: #3a3b46;
+    --input: #3a3b46;
+    --ring: #8fa9d9;
+    --mesa: #202128;
+    --mesa-borda: #33343e;
+    --postit: #d9bf5c;
+    --postit-foreground: #1b1c22;
+    --postit-sombra: #a88f35;
+    --alerta: #e8875f;
+    --clipe: #7c8794;
+    --pauta: rgba(143, 169, 217, 0.05);
+    --chart-1: #8fa9d9;
+    --chart-2: #5f7fb3;
+    --chart-3: #d9bf5c;
+    --chart-4: #e8875f;
+    --chart-5: #7c8794;
+    --sidebar: #25262e;
+    --sidebar-foreground: #ece6d6;
+    --sidebar-primary: #8fa9d9;
+    --sidebar-primary-foreground: #14161c;
+    --sidebar-accent: #2d2e37;
+    --sidebar-accent-foreground: #ece6d6;
+    --sidebar-border: #3a3b46;
+    --sidebar-ring: #8fa9d9;
 }
 
 @layer base {
   * {
     @apply border-border outline-ring/50;
-    }
+  }
+  /* Fundo de caderno pautado: uma linha fina a cada 32px. */
   body {
-    @apply bg-background text-foreground;
-    }
+    @apply bg-background text-foreground font-sans antialiased;
+    background-image: repeating-linear-gradient(
+      0deg,
+      transparent 0,
+      transparent 31px,
+      var(--pauta) 31px,
+      var(--pauta) 32px
+    );
+  }
+}
+
+@layer components {
+  /* Folha de papel: cartão com "sombra dura" embaixo, como no mockup. */
+  .folha {
+    @apply rounded-[10px] border bg-card text-card-foreground;
+    box-shadow: 0 2px 0 var(--border), 0 8px 18px rgb(60 48 20 / 0.08);
+  }
+  .dark .folha {
+    box-shadow: 0 2px 0 var(--border), 0 8px 18px rgb(0 0 0 / 0.35);
+  }
 }
