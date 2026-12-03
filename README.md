@@ -6,7 +6,7 @@ Você entra com e-mail e senha, arrasta arquivos para a tela e eles aparecem em 
 
 O projeto também é um **trabalho de faculdade sobre frameworks**. Por isso o código é todo comentado: cada arquivo começa com um bloco que explica *o que ele faz* e *por que foi feito assim*.
 
-> 📘 Para configurar o back-end (Supabase) e publicar o site (Vercel), siga o guia **[CONFIGURACAO-SUPABASE-VERCEL.md](CONFIGURACAO-SUPABASE-VERCEL.md)**.
+https://queda-caixa-web.vercel.app/login
 
 ---
 
